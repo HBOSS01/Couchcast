@@ -3,7 +3,7 @@
 # Couchcast
 
 Play episodes and movies from the FTP server (e.g. `http://172.16.50.12/...mkv`) or from
-this PC on the Sony KLV-40W652D, and control everything from your phone on the couch:
+this PC on the Sony TV, and control everything from your phone on the couch:
 pause, rewind, fast-forward, subtitles and audio sync.
 
 ```
