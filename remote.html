@@ -1,7 +1,9 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0e0f11">
-<title>TV Remote</title><style>
+<title>Couchcast</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/logo.svg">
+<style>
 :root{
   --bg:#0e0f11; --panel:#17191c; --panel2:#1e2125; --line:#2a2e33;
   --ink:#f2efe9; --mute:#8b9098; --amber:#ffb547; --amber-ink:#1a1206;
@@ -57,8 +59,9 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
 /* header + TV connection chip */
 header{display:flex;align-items:center;justify-content:space-between;padding:4px 2px}
-.brand{font-weight:800;letter-spacing:.18em;font-size:13px;text-transform:uppercase}
-.brand b{color:var(--amber)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em}
+.brand img{width:34px;height:34px}
+.brand b{color:var(--amber);font-weight:800}
 .tv{display:flex;align-items:center;gap:8px;padding:7px 12px 7px 10px;border-radius:999px;
   background:var(--panel);border:1px solid var(--line);font-size:13px;font-weight:600;transition:.3s}
 .tv svg{width:22px;height:22px}
@@ -174,7 +177,7 @@ textarea:focus{border-color:rgba(255,181,71,.5)}
 </svg>
 <div class="wrap" id="app">
  <header>
-  <div class="brand">FTP<b>&middot;</b>Cast</div>
+  <div class="brand"><img src="/logo.svg" alt=""><span>Couch<b>cast</b></span></div>
   <div class="tv on" id="tv" role="status" aria-live="polite">
    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
     <rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/>

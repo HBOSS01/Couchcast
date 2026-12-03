@@ -1,13 +1,13 @@
 """
-ftpcast - play a video file from the FTP/HTTP server on the Sony KLV-40W652D.
+Couchcast - play videos from the FTP/HTTP server or this PC on the Sony KLV-40W652D.
 
 Open the page it prints (http://<PC>:8000/) on your phone, paste a link to an
 .mkv/.mp4 and control playback from there. The PC converts it to H.264 + AAC
 MPEG-TS with ffmpeg (the TV can't decode x265/HEVC), serves it over HTTP and
 tells the TV's DLNA renderer to play it. Keys in this window work too.
 
-    python ftpcast.py
-    python ftpcast.py "http://172.16.50.12/.../episode.mkv"
+    python couchcast.py
+    python couchcast.py "http://172.16.50.12/.../episode.mkv"
 """
 import json
 import os
@@ -25,7 +25,7 @@ from http.server import ThreadingHTTPServer
 try:
     import msvcrt
 except ImportError:
-    sys.exit("ftpcast needs Windows (it reads keys with msvcrt).")
+    sys.exit("Couchcast needs Windows (it reads keys with msvcrt).")
 
 # Reuse the TV control + HTTP serving code from the Twitch/Kick caster next door.
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -41,8 +41,8 @@ SEEK_SMALL, SEEK_BIG = 30, 300
 AHEAD = 64 * 1024 * 1024    # ffmpeg may run this far ahead of what the TV has read
 MEDIA_FOLDER = r"E:\Torrent_E\Movies"   # video files in this folder are listed on the phone ("On this PC")
 VIDEO_EXT = (".mkv", ".mp4", ".avi", ".m4v", ".mov", ".ts", ".webm", ".wmv")
-STATE_FILE = os.path.join(HERE, "ftpcast_state.json")   # remembers subtitles on/off + audio sync
-SUB_FILE = os.path.join(tempfile.gettempdir(), "ftpcast_sub.ass")
+STATE_FILE = os.path.join(HERE, "couchcast_state.json")   # remembers subtitles on/off + audio sync
+SUB_FILE = os.path.join(tempfile.gettempdir(), "couchcast_sub.ass")
 
 
 class FileBroadcaster(tvcast.Broadcaster):
@@ -427,6 +427,9 @@ def make_handler(player):
                 return self._send(PAGE.encode(), "text/html; charset=utf-8")
             if self.path == "/api/status":
                 return self._send(json.dumps(player.status()).encode(), "application/json")
+            if self.path in ("/logo.svg", "/favicon.ico"):
+                with open(os.path.join(HERE, "logo.svg"), "rb") as f:
+                    return self._send(f.read(), "image/svg+xml")
             if self.path == "/api/files":
                 return self._reply({"folder": MEDIA_FOLDER, "files": list_media()})
             self.send_error(404)

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Couchcast">
+ <rect width="64" height="64" rx="16" fill="#17191c"/>
+ <g fill="none" stroke="#ffb547" stroke-width="3.5" stroke-linecap="round">
+  <path d="M26.3 18.3A8 8 0 0 1 37.7 18.3"/>
+  <path d="M22.1 14.1A14 14 0 0 1 41.9 14.1"/>
+ </g>
+ <circle cx="32" cy="24" r="2.6" fill="#ffb547"/>
+ <path fill="#ffb547" d="M19 30h26a4 4 0 0 1 4 4v6H15v-6a4 4 0 0 1 4-4z"/>
+ <rect x="16" y="40" width="32" height="9" rx="2" fill="#e0962a"/>
+ <rect x="8" y="35" width="10" height="15" rx="4" fill="#ffb547"/>
+ <rect x="46" y="35" width="10" height="15" rx="4" fill="#ffb547"/>
+ <rect x="12" y="50" width="4" height="5" rx="1.5" fill="#ffb547"/>
+ <rect x="48" y="50" width="4" height="5" rx="1.5" fill="#ffb547"/>
+</svg>
