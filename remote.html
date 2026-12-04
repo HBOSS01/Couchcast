@@ -277,7 +277,7 @@ let dragging = false;
 async function cmd(c, extra) {
   if (navigator.vibrate) navigator.vibrate(10);
   try {
-    const r = await (await fetch('/api/cmd', {method:'POST', body: JSON.stringify({cmd:c, ...extra})})).json();
+    const r = await (await fetch('/api/cmd', {method:'POST', body: JSON.stringify({cmd:c, ...extra}), signal: AbortSignal.timeout(4000)})).json();
     if (r.error) alert(r.error);
   } catch (e) { setTv(false, 'PC offline'); }
   poll();
@@ -298,7 +298,7 @@ function setTv(ok, text) {
 }
 async function poll() {
   try {
-    const s = await (await fetch('/api/status', {cache:'no-store'})).json();
+    const s = await (await fetch('/api/status', {cache:'no-store', signal: AbortSignal.timeout(3000)})).json();
     setTv(s.tv);
     $('title').textContent = s.title || 'Nothing playing';
     $('title').classList.toggle('empty', !s.title);
@@ -327,7 +327,7 @@ async function poll() {
 let playingTitle = '';
 async function loadFiles() {
   try {
-    const r = await (await fetch('/api/files', {cache:'no-store'})).json();
+    const r = await (await fetch('/api/files', {cache:'no-store', signal: AbortSignal.timeout(5000)})).json();
     $('folder').textContent = r.folder;
     const box = $('files'); box.textContent = '';
     if (!r.files.length) { box.innerHTML = '<div class="empty-list">No video files in this folder.</div>'; return; }
@@ -367,4 +367,7 @@ function show() {
 addEventListener('hashchange', show);
 show();
 poll(); setInterval(poll, 1000);
+// phone browsers freeze background pages: refresh the moment the page is shown again
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { poll(); if (location.hash === '#pc') loadFiles(); } });
+addEventListener('pageshow', e => { if (e.persisted) poll(); });
 </script></body></html>
