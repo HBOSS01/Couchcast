@@ -34,7 +34,7 @@ The phone page has:
 - If you paste "title + link" or extra lines, the link is picked out of the pasted text.
 - If the TV stops in the middle of an episode (Wi-Fi hiccup), the spot is kept: the page
   says "TV stopped at ... Tap play to resume". "Finished" means the whole file was sent.
-- **PC files** page: the video files in `E:\Torrent_E\Movies`, newest first. Tap one to play it.
+- **PC files** page: the video files in `D:\Torrent_Downloads\Movies`, newest first. Tap one to play it.
   Drop new files into that folder and tap the refresh button. Subtitles from a local file load
   in about 2 seconds, so they're on from the first frame. To use another folder, change
   `MEDIA_FOLDER` at the top of `couchcast.py`. Only files directly in that folder are shown or
